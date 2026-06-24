@@ -1,0 +1,625 @@
+<!doctype html>
+<html class="dark" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>&lt;DevPort /&gt; | Mainframe to Modern</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet" />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#5516be",
+              "inverse-primary": "#6d3bd7",
+              "surface-bright": "#343941",
+              "on-secondary-container": "#002b4d",
+              "on-error": "#690005",
+              "primary-container": "#a078ff",
+              secondary: "#9fcaff",
+              "inverse-surface": "#dee2ec",
+              "surface-container-highest": "#30353d",
+              "on-surface": "#dee2ec",
+              "on-primary": "#3c0091",
+              "on-secondary-fixed": "#001d36",
+              surface: "#0f141b",
+              "on-primary-container": "#340080",
+              "on-tertiary-fixed-variant": "#44474e",
+              "surface-container-low": "#171c23",
+              "on-background": "#dee2ec",
+              "surface-dim": "#0f141b",
+              "on-secondary-fixed-variant": "#00497d",
+              "secondary-fixed": "#d1e4ff",
+              "tertiary-container": "#8e9099",
+              "on-tertiary": "#2e3037",
+              "on-secondary": "#003258",
+              "on-tertiary-container": "#272a30",
+              error: "#ffb4ab",
+              outline: "#958ea0",
+              "primary-fixed-dim": "#d0bcff",
+              tertiary: "#c4c6cf",
+              "surface-container": "#1b2027",
+              "surface-variant": "#30353d",
+              "surface-tint": "#d0bcff",
+              "surface-container-lowest": "#090f15",
+              primary: "#d0bcff",
+              "outline-variant": "#494454",
+              "tertiary-fixed": "#e1e2eb",
+              "on-primary-fixed": "#23005c",
+              "surface-container-high": "#252a32",
+              "on-tertiary-fixed": "#191c22",
+              "on-surface-variant": "#cbc3d7",
+              "error-container": "#93000a",
+              "tertiary-fixed-dim": "#c4c6cf",
+              "inverse-on-surface": "#2c3138",
+              "secondary-fixed-dim": "#9fcaff",
+              "on-error-container": "#ffdad6",
+              background: "#0f141b",
+              "primary-fixed": "#e9ddff",
+              "secondary-container": "#3a95e8",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              lg: "2.5rem",
+              xs: "0.5rem",
+              unit: "4px",
+              "container-max": "1200px",
+              sm: "1rem",
+              gutter: "1.5rem",
+              md: "1.5rem",
+              xl: "4rem",
+            },
+            fontFamily: {
+              "body-md": ["Inter"],
+              code: ["Monospace"],
+              "label-md": ["Space Grotesk"],
+              "body-lg": ["Inter"],
+              h1: ["Space Grotesk"],
+              h2: ["Space Grotesk"],
+              h3: ["Space Grotesk"],
+            },
+            fontSize: {
+              "body-md": ["1rem", { lineHeight: "1.5", fontWeight: "400" }],
+              code: ["0.9rem", { lineHeight: "1.5", fontWeight: "400" }],
+              "label-md": [
+                "0.875rem",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" },
+              ],
+              "body-lg": ["1.125rem", { lineHeight: "1.6", fontWeight: "400" }],
+              h1: [
+                "3.5rem",
+                {
+                  lineHeight: "1.1",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              h2: ["2.25rem", { lineHeight: "1.2", fontWeight: "600" }],
+              h3: ["1.5rem", { lineHeight: "1.4", fontWeight: "600" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      body {
+        background-color: #0f141b;
+        color: #dee2ec;
+        min-height: max(884px, 100dvh);
+      }
+      .glass-card {
+        background: rgba(22, 27, 34, 0.7);
+        backdrop-filter: blur(12px);
+        border: 1px solid #30363d;
+      }
+      .hover-glow:hover {
+        border-color: #3a95e8;
+        box-shadow: 0 0 15px rgba(58, 149, 232, 0.3);
+      }
+      @media (max-width: 767px) {
+        #mobile-menu {
+          display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          width: 100%;
+          background: #0f141b;
+          padding: 1.5rem;
+          border-bottom: 1px solid rgba(73, 68, 84, 0.3);
+          z-index: 40;
+        }
+        #mobile-menu.show {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="font-body-md text-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+    <!-- NAV -->
+    <nav
+      class="fixed top-0 w-full z-50 backdrop-blur-xl bg-surface/70 border-b border-outline-variant/30 shadow-sm h-16">
+      <div
+        class="flex justify-between items-center h-full px-gutter max-w-container-max mx-auto">
+        <div class="flex items-center gap-xs">
+          <span
+            class="material-symbols-outlined text-secondary-container"
+            data-icon="terminal"
+            >terminal</span
+          >
+          <span
+            class="font-h3 text-h3 font-bold text-secondary-container dark:text-secondary"
+            >Portfolio Adrian Gordillo</span
+          >
+        </div>
+        <div id="mobile-menu" class="hidden md:flex gap-md">
+          <a
+            class="font-label-md text-label-md text-primary dark:text-primary font-bold border-b-2 border-primary pb-1"
+            href="#perfil"
+            >Perfil</a
+          >
+          <a
+            class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors"
+            href="#estudios"
+            >Estudios</a
+          >
+          <a
+            class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors"
+            href="#experiencia"
+            >Experiencia</a
+          >
+         
+          <a
+            class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors"
+            href="#proyectos"
+            >Proyectos</a
+          >
+          <a
+            class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors"
+            href="#contacto"
+            >Contacto</a
+          >
+        </div>
+        <button id="hamburger-btn" class="md:hidden text-secondary">
+          <span class="material-symbols-outlined" data-icon="menu">menu</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="pt-24 space-y-xl">
+      <!-- PERFIL -->
+      <section class="max-w-container-max mx-auto px-gutter" id="perfil">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+          <div class="lg:col-span-7 space-y-md">
+            <div
+              class="inline-flex items-center gap-xs px-sm py-xs bg-secondary-container/10 border border-secondary-container rounded-full text-secondary">
+              <span
+                class="material-symbols-outlined text-[16px]"
+                data-icon="terminal"
+                style="font-variation-settings: &quot;FILL&quot; 1"
+                >terminal</span
+              >
+              <span class="font-label-md text-label-md"
+                >Mainframe Modernist</span
+              >
+            </div>
+            <h1 class="font-h1 text-h1 text-on-surface">
+              Adrian Gordillo Bermudez
+            </h1>
+            <h2 class="font-h2 text-h3 text-primary-container">
+              Desarrollador de Aplicaciones Web
+            </h2>
+            <p
+              class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+              Soy Adrian Gordillo Bermudez, Técnico Superior en Desarrollo de
+              Aplicaciones Web (DAW). Durante mis prácticas en Gestión Extremeña
+              del software (Mérida) participé en proyectos para grandes
+              empresas, desarrollando y optimizando páginas web con IBM Rational
+              Application Developer (RAD/Workbench), adquiriendo experiencia en
+              entornos de alta exigencia. Manejo lenguajes y frameworks modernos
+              como Java, PHP, JavaScript, HTML5, CSS3, NodeJS, React, así como
+              bases de datos SQL y NoSQL. He desarrollado proyectos para web,
+              móvil y escritorio, demostrando versatilidad y capacidad de
+              adaptación. Soy una persona proactiva, organizada y orientada a
+              resolver problemas, con habilidades para trabajar en equipo y
+              comunicarme eficazmente, siempre comprometido con los objetivos
+              del proyecto.
+            </p>
+            <div class="flex flex-wrap gap-xs pt-md">
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >Java</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >PHP</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >JavaScript</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >React</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >NodeJS</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >GitHub</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >HTML5</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >CSS3</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >MySQL</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >MongoDB</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >VSCode</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >Intellij</span
+              >
+              <span
+                class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                >Mainframe</span
+              >
+            </div>
+          </div>
+          <div
+            class="lg:col-span-5 flex justify-center order-first lg:order-last">
+            <div class="relative group">
+              <div
+                class="absolute -inset-1 bg-gradient-to-r from-primary-container to-secondary-container rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+              <div
+                class="relative w-64 h-64 md:w-60 md:h-60 rounded-full border-4 border-primary-container overflow-hidden p-1 bg-surface">
+                <img
+                  alt="Profile Photo"
+                  class="w-full h-full object-cover rounded-full"
+                  style="object-position: center 10%"
+                  src="img/foto.jpg" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESTUDIOS -->
+      <section class="bg-surface-container-low py-xl" id="estudios">
+        <div class="max-w-container-max mx-auto px-gutter">
+          <div class="flex items-center gap-sm mb-lg">
+            <div
+              class="w-12 h-1 text-primary-container bg-primary-container"></div>
+            <h2 class="font-h2 text-h2 text-on-surface">
+              Trayectoria Académica
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div
+              class="glass-card p-lg rounded-xl hover:border-primary-container transition-all">
+              <div class="flex justify-between items-start mb-md">
+                <div class="p-xs bg-primary-container/20 rounded-lg">
+                  <span
+                    class="material-symbols-outlined text-primary-container"
+                    data-icon="domain"
+                    >domain</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-xs text-on-surface-variant font-label-md">
+                  <span
+                    class="material-symbols-outlined text-[18px]"
+                    data-icon="calendar_today"
+                    >calendar_today</span
+                  >
+                  2024 - 2026
+                </div>
+              </div>
+              <h3 class="font-h3 text-h3 text-on-surface mb-xs">
+                Grado Superior de Desarrollo de Aplicaciones Web
+              </h3>
+              <p class="text-secondary font-medium mb-md">
+                I.E.S Suarez de Figueroa
+              </p>
+              <p class="text-on-surface-variant">
+                Técnico Superior en Desarrollo de Aplicaciones Web, con
+                conocimientos en desarrollo web frontend y backend, bases de
+                datos SQL y tecnologías como HTML, CSS, JavaScript y PHP.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCIA -->
+      <section class="py-xl" id="experiencia">
+        <div class="max-w-container-max mx-auto px-gutter">
+          <div class="flex items-center gap-sm mb-lg">
+            <div
+              class="w-12 h-1 text-primary-container bg-primary-container"></div>
+            <h2 class="font-h2 text-h2 text-on-surface">Experiencia Laboral</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div
+              class="glass-card p-lg rounded-xl hover:border-primary-container transition-all">
+              <h3 class="font-h3 text-h3 text-on-surface mb-xs">
+                Desarrollador Junior
+              </h3>
+              <div
+                class="flex items-center gap-xs text-secondary font-medium mb-1">
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  data-icon="corporate_fare"
+                  >corporate_fare</span
+                >
+                Gestión Extremeña del Software (Mérida)
+              </div>
+              <div
+                class="flex items-center gap-xs text-on-surface-variant font-label-md mb-md">
+                <span
+                  class="material-symbols-outlined text-[18px]"
+                  data-icon="calendar_today"
+                  >calendar_today</span
+                >
+                2026 - Practicas
+              </div>
+              <div class="flex flex-wrap gap-xs">
+                <span
+                  class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                  >WORKBENCH</span
+                >
+                <span
+                  class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                  >JAVA</span
+                >
+                <span
+                  class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                  >GitHub</span
+                >
+                <span
+                  class="px-sm py-1 border border-secondary-container bg-secondary-container/10 rounded-full text-secondary font-label-md"
+                  >VSCode</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section class="bg-surface-container-high py-xl" id="proyectos">
+      <div class="flex items-center gap-sm mb-lg">
+  <div class="w-12 h-1 text-primary-container bg-primary-container"></div>
+  <h2 class="font-h2 text-h2 text-on-surface">Proyectos Destacados</h2>
+</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <!-- Proyecto Medina Burguers -->
+            <div class="glass-card rounded-xl overflow-hidden group">
+              <div class="relative h-64 overflow-hidden">
+                <img
+                  alt="Medina Burguers"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  src="img/medina-burguers.png" />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"></div>
+              </div>
+              <div class="p-lg">
+                <h3 class="font-h3 text-h3 text-on-surface mb-sm">
+                  Medina Burguers
+                </h3>
+                <p class="text-on-surface-variant mb-md">
+                  Aplicación web SPA de gestión y pedidos online para una
+                  hamburguesería artesanal. Tres roles de usuario (cliente,
+                  empleado y admin), carrito de la compra, panel de gestión de
+                  pedidos en tiempo real y administración completa de la carta.
+                </p>
+                <div class="flex flex-wrap gap-xs">
+                  <span
+                    class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md"
+                    >PHP</span
+                  >
+                  <span
+                    class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md"
+                    >JavaScript</span
+                  >
+                  <span
+                    class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md"
+                    >MariaDB</span
+                  >
+                  <span
+                    class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md"
+                    >CSS3</span
+                  >
+                  <span
+                    class="px-sm py-1 bg-surface-variant rounded-full text-xs font-label-md"
+                    >SPA</span
+                  >
+                </div>
+                <div class="mt-md flex justify-end">
+                  <a
+                    class="flex items-center gap-xs text-primary hover:underline font-label-md"
+                    href="https://github.com/adriangordillo381/medina-burguers"
+                    target="_blank"
+                    ><span class="material-symbols-outlined text-[18px]"
+                      >open_in_new</span
+                    >
+                    Ver Proyecto</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IDIOMAS -->
+      <section class="max-w-container-max mx-auto px-gutter py-xl">
+        <div class="flex flex-col items-center">
+          <h2 class="font-h2 text-h2 text-on-surface mb-lg">Idiomas</h2>
+          <div class="flex flex-wrap justify-center gap-md">
+            <div
+              class="glass-card flex items-center gap-md p-md rounded-xl min-w-[240px] hover-glow transition-all cursor-default group">
+              <div
+                class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center">
+                <span
+                  class="material-symbols-outlined text-secondary"
+                  data-icon="translate"
+                  >translate</span
+                >
+              </div>
+              <div>
+                <p class="text-on-surface font-bold">Castellano</p>
+                <p class="text-on-surface-variant text-sm">Nativo</p>
+              </div>
+            </div>
+            <div
+              class="glass-card flex items-center gap-md p-md rounded-xl min-w-[240px] hover-glow transition-all cursor-default group">
+              <div
+                class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center">
+                <span
+                  class="material-symbols-outlined text-primary"
+                  data-icon="language"
+                  >language</span
+                >
+              </div>
+              <div>
+                <p class="text-on-surface font-bold">Inglés</p>
+                <p class="text-on-surface-variant text-sm">B1 - Medio</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section
+        class="max-w-container-max mx-auto px-gutter py-xl"
+        id="contacto">
+        <div
+          class="bg-secondary-container p-lg md:p-xl rounded-2xl text-white relative overflow-hidden shadow-2xl">
+          <div
+            class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+          <div
+            class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-primary/20 rounded-full blur-2xl"></div>
+          <div
+            class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+            <div>
+              <h2 class="font-h1 text-h1 mb-md">¡Trabajemos juntos!</h2>
+              <p class="font-body-lg text-body-lg text-blue-100 max-w-md">
+                ¿Buscas a alguien que entienda el pasado para construir el
+                futuro? Estoy disponible para nuevos proyectos y desafíos
+                técnicos.
+              </p>
+            </div>
+            <div class="space-y-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                <a
+                  class="flex items-center gap-md p-md bg-white/10 backdrop-blur rounded-xl hover:bg-white/20 transition-all"
+                  href="mailto:adriangordillo94@gmail.com">
+                  <span
+                    class="material-symbols-outlined"
+                    data-icon="alternate_email"
+                    >alternate_email</span
+                  >
+                  <span class="font-label-md">Email</span>
+                </a>
+                <a
+                  class="flex items-center gap-md p-md bg-white/10 backdrop-blur rounded-xl hover:bg-white/20 transition-all"
+                  href="tel:+34635094179">
+                  <span class="material-symbols-outlined" data-icon="phone"
+                    >phone</span
+                  >
+                  <span class="font-label-md">Llamar</span>
+                </a>
+              </div>
+              <a
+                class="w-full flex items-center justify-center gap-md p-md bg-white text-secondary-container rounded-xl font-bold font-label-md hover:shadow-lg hover:scale-[1.01] transition-all"
+                download
+                href="CV/curriculum_adrian_gordillo.pdf">
+                <span class="material-symbols-outlined" data-icon="download"
+                  >download</span
+                >
+                Descargar Curriculum
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="w-full py-xl mt-xl border-t border-outline-variant/20 bg-surface-container-lowest">
+      <div
+        class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-md">
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          © 2026 Adrian Gordillo Bermudez.
+        </p>
+        <div class="flex gap-md">
+          <a
+            class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-md"
+            href="https://github.com/adriangordillo381"
+            target="_blank"
+            >GitHub</a
+          >
+          <a
+            class="text-on-surface-variant hover:text-secondary-container transition-colors font-label-md"
+            href="#"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("hamburger-btn");
+      const menu = document.getElementById("mobile-menu");
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("show");
+      });
+      const links = menu.querySelectorAll("a");
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          menu.classList.remove("show");
+        });
+      });
+      window.addEventListener("scroll", () => {
+        if (menu.classList.contains("show")) menu.classList.remove("show");
+      });
+    </script>
+  </body>
+</html>
